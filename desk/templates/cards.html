@@ -1,0 +1,7 @@
+{% for item in rooms %}<article class="room-card">
+{% if item.cover %}<img class="cover" src="{{ item.cover }}" alt="{{ item.name }}">{% endif %}
+<div class="room-body"><span class="kicker">{{ item.kind }} · Sleeps {{ item.capacity }}</span>
+<h3>{{ item.name }}</h3><strong>ZMW {{ item.rate }} / night</strong>
+<p>{{ item.amenities }}</p>
+<a class="btn btn-dark" href="/room/{{ item.pk }}/?{% if not alternate %}{{ request.GET.urlencode }}{% endif %}">View room</a></div></article>
+{% empty %}<p>No rooms to show. Try different dates or contact reception.</p>{% endfor %}

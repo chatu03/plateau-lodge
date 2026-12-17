@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block content %}
+<div class="row"><h1>{% if user.is_superuser %}Management{% else %}Front desk{% endif %}</h1><a class="btn btn-dark" href="/rooms.html">+ Walk-in</a></div>
+{% if user.is_superuser %}<nav class="tools"><a href="/manage/desk/room/">Rooms & rates</a><a href="/manage/desk/lodge/">Lodge settings</a><a href="/team/">Staff</a><a href="/reports/">Reports & audit</a><a href="/">Public view</a></nav>{% endif %}
+<h2>Today · {{ today }}</h2>
+<div class="stats">
+<a href="#calendar">Arrivals<b>{{ arrivals.count }}</b></a><a href="#calendar">Departures<b>{{ departures.count }}</b></a>
+<a href="?status=In+house">Occupied<b>{{ occupied.count }}</b></a>
+<a href="?status=Pending">Pending<b>{{ pending.count }}</b></a>
+<a href="#clean">Cleaning<b>{{ cleaning.count }}</b></a></div>
+<div class="columns"><section class="panel"><h2>Reservations</h2>
+<form class="row"><input aria-label="Search bookings" placeholder="Name, email, room or reference" name="q" value="{{ q }}">
+<select name="status" aria-label="Booking status"><option value="">All statuses</option>{% for s in statuses %}<option {% if status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button>Filter</button></form>
+{% include 'list.html' %}</section>
+<div><section class="panel" id="calendar"><h2>Stay calendar</h2><form class="row"><input type="date" aria-label="Calendar date" name="day" value="{{ day|date:'Y-m-d' }}"><button>View</button></form>
+{% include 'list.html' with bookings=calendar %}</section>
+<section id="clean" class="panel"><h2>Room readiness</h2>
+{% for room in rooms %}<div class="row">{{ room }}{% if room.ready %}<span class="badge">Ready</span>{% else %}<form method="post" action="/ready/{{ room.pk }}/">{% csrf_token %}<button>Mark ready</button></form>{% endif %}</div>{% endfor %}</section></div></div>{% endblock %}

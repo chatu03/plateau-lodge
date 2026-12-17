@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<div class="row"><h1>My stays</h1><a class="btn btn-dark" href="/rooms.html">Plan a stay</a></div>
+<p>{{ user.email }}</p><section class="panel"><h2>Reservations</h2>{% include 'list.html' %}</section>
+<p>{{ lodge.cancellation }}</p><a href="/#contact">Contact reception</a>{% endblock %}

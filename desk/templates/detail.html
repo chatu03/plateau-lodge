@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block content %}
+<a href="/dashboard/">← Dashboard</a>
+<h1>{{ b.room }}</h1><span class="badge">{{ b.status }}{% if b.requested %} · Cancellation requested{% endif %}</span>
+<div class="columns"><div><section class="panel">
+<h2>Stay details</h2><small>{{ b.ref }}</small>
+<p>{{ b.name }} · {{ b.email }}</p><p>{{ b.start }} – {{ b.end }} · {{ b.guests }} guest(s)</p>
+<p>{{ b.notes }}</p><p>{{ b.nights }} night(s) × ZMW {{ b.rate }}</p>
+<div class="row"><strong>Total ZMW {{ b.total }}</strong><strong>Balance ZMW {{ b.balance }}</strong></div>
+<h3>Payments · ZMW {{ b.paid }}</h3>
+{% for m in b.payment_set.all %}<p>{{ m.date }} · {{ m.method }} · {{ m.amount }} · {{ m.reference }}</p>{% empty %}<p>No payments recorded.</p>{% endfor %}
+{% if b.payment_set.exists %}<button onclick="window.print()">Print receipt</button>{% endif %}
+</section>
+<section class="panel private"><h2>History</h2>{% for e in history %}<p>{{ e.at }} · {{ e.action }} {% if staff %}· {{ e.actor }}{% endif %}</p>{% endfor %}</section></div>
+<div class="private"><section class="panel"><h2>Reservation</h2><p>{{ lodge.cancellation }}</p>
+<form method="post">{% csrf_token %}
+{% if staff %}
+{% if b.status == 'Pending' or b.cancellable %}<label>Reason<input name="reason" required maxlength="180"></label>{% endif %}
+{% if b.status == 'Pending' %}<button name="action" value="Confirmed">Confirm</button> <button name="action" value="Declined">Decline</button>{% endif %}
+{% if b.cancellable %}<button name="action" value="Cancelled">Cancel stay</button>{% endif %}
+{% if b.status == 'Confirmed' %}<button name="action" value="Check in" formnovalidate>Check in</button>{% elif b.status == 'In house' %}<button name="action" value="Check out">Check out</button>{% endif %}
+{% elif b.cancellable and not b.requested %}<button name="action" value="Request cancellation">Request cancellation</button>{% endif %}
+</form><a href="/#contact">Contact reception</a></section>
+{% if staff %}<section class="panel"><h2>Payment record</h2><p>Record completed transactions only. Never enter card details.</p>
+<form method="post">{% csrf_token %}{{ money.as_div }}
+{% if b.balance > 0 %}<button name="action" value="Payment">Record payment</button>{% endif %}
+{% if user.is_superuser and b.status == 'Cancelled' %}<label>Refund reason<input name="reason" required></label><button name="action" value="Refund">Record refund</button>{% endif %}</form></section>
+<details class="panel"><summary>Correct guest details</summary><form method="post">{% csrf_token %}{{ contact.as_div }}<button name="action" value="Update contact">Update contact</button></form></details>{% endif %}</div></div>
+{% endblock %}

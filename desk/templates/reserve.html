@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{% if staff %}Walk-in{% else %}Review stay{% endif %} · {{ item.name }}</h1>
+<form method="post" class="columns">{% csrf_token %}
+<section class="panel">{{ form.as_div }}</section>
+<aside class="panel"><h2>Stay summary</h2><p>ZMW {{ item.rate }} / night · Up to {{ item.capacity }} guests</p>
+<input type="hidden" name="rate" value="{{ item.rate }}">
+<strong id="total" aria-live="polite"></strong><p>{{ lodge.policy }}</p><p>{{ lodge.cancellation }}</p>
+<button>{% if staff %}Record walk-in{% else %}Request booking{% endif %}</button><a href="/rooms.html">Other rooms</a></aside></form>
+<script>
+const start=document.querySelector('#id_start'),end=document.querySelector('#id_end');
+function update(){
+ const n=(end.valueAsNumber-start.valueAsNumber)/86400000;
+ document.querySelector('#total').textContent=n>0? n+' night(s) · ZMW '+(n*Number(document.querySelector('[name=rate]').value)).toFixed(2):'Select valid dates';
+}
+start.oninput=end.oninput=update;
+update();
+</script>{% endblock %}

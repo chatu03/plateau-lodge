@@ -1,0 +1,2 @@
+{% for b in bookings %}<a class="entry" href="/stay/{{ b.ref }}/"><span><b>{{ b.room }}</b><br>{{ b.name }} · {{ b.start|date:"j M Y" }} – {{ b.end|date:"j M Y" }}</span><span class="badge">{{ b.status }}{% if b.requested %} · Cancellation requested{% endif %}</span></a>
+{% empty %}<p>No reservations here yet.</p>{% endfor %}

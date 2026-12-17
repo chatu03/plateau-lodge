@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}
+<section class="panel narrow"><h1>{% if signup %}Sign up{% else %}Log in{% endif %}</h1>
+<form method="post">{% csrf_token %}{{ form.as_div }}<button>Continue</button></form>
+{% if signup %}<a href="/auth.html">Back to login</a>{% else %}<div class="row"><a href="?signup">Sign up</a><a href="/accounts/password_reset/">Forgot password?</a></div>{% endif %}
+</section>{% endblock %}

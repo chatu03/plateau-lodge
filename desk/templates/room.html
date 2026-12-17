@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{ item.name }}</h1>
+<div class="columns"><article>
+{% for photo in item.photo_set.all %}<img class="photo" src="{{ photo.image.url }}" alt="{{ item.name }} · view {{ forloop.counter }}">{% empty %}{% if item.sample %}<img class="photo" src="{{ item.sample }}" alt="Preview of {{ item.name }}">{% endif %}{% endfor %}
+<h2>{{ item.kind }} · Sleeps {{ item.capacity }}</h2><p>{{ item.description }}</p><p>{{ item.amenities }}</p></article>
+<section class="panel"><h2>ZMW {{ item.rate }} / night</h2>
+{% if user.is_authenticated %}<form action="/reserve/{{ item.pk }}/">{{ dates.as_div }}<button>Review stay</button></form>
+{% else %}<a class="btn btn-dark" href="/auth.html?room={{ item.pk }}&amp;{{ request.GET.urlencode }}">Log in to book</a>{% endif %}
+<a href="/#contact">Contact reception</a></section></div>{% endblock %}

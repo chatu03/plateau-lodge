@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Find your room</h1>
+<button class="availability">Check Availability</button> <a href="/rooms.html">Reset filters</a>
+<dialog id="dates" aria-labelledby="datesTitle"><button type="button" class="dismiss" aria-label="Close">×</button>
+<h2 id="datesTitle">Check availability</h2><form>{{ form.as_div }}<button>Search rooms</button></form></dialog>
+{% if form.errors %}<p role="alert">{{ form.errors }} Open Check Availability to edit.</p>{% elif request.GET and not alternate %}<p>{{ request.GET.start }} – {{ request.GET.end }} · Guests {{ request.GET.guests }}</p>{% endif %}
+<p>Preview inventory and rates {% if alternate %}· Other rooms to try on different dates{% endif %}</p>
+<div class="room-grid">{% include "cards.html" %}</div>
+<script defer src="/js/dialog.js"></script>{% endblock %}

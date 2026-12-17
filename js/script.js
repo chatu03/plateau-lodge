@@ -33,3 +33,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
+
+document.querySelectorAll('.portal form').forEach(form => {
+  form.addEventListener('submit', () => form.setAttribute('aria-busy', 'true'));
+});
+window.addEventListener('pageshow', () => {
+  document.querySelectorAll('[aria-busy]').forEach(form => form.removeAttribute('aria-busy'));
+});

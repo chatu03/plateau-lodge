@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% block page %}
+  <section class="scenic">
+    <img src="images/home 2.webp" alt="Lit guesthouse entrance and courtyard at night" fetchpriority="high">
+    <div class="container">
+      <span class="kicker">Petauke · Eastern Province · Zambia</span>
+      <h1>Petauke Plateau<br><em>Guesthouse</em></h1>
+      <p>Where the sky meets the earth</p>
+      <button class="btn btn-primary availability" aria-haspopup="dialog" aria-controls="dates">Check Availability</button>
+    </div>
+    <small>Preview image</small>
+  </section>
+  <div class="container">
+    <dialog id="dates" aria-labelledby="datesTitle">
+      <button type="button" class="dismiss" aria-label="Close availability">×</button>
+      <h2 id="datesTitle">Check availability</h2>
+      <form action="rooms.html" class="stay">
+  <label>Check-in<input name="start" type="date" required></label>
+  <label>Check-out<input name="end" type="date" required></label>
+  <label>Guests<input name="guests" type="number" min="1" max="10" required value="2"></label>
+  <button class="btn btn-dark">Search rooms</button>
+</form>
+    </dialog>
+
+    <section class="collection">
+      <span class="kicker">Accommodation</span>
+      <h2>Featured rooms</h2><p class="notice">Sample rooms, rates and illustrations. Contact reception to confirm amenities and availability for your dates.</p>
+      <div class="room-grid" >{% include "cards.html" %}</div>
+    </section>
+  </div>
+  <section id="experiences">
+    <div class="container split" id="about">
+      <figure><img loading="lazy" src="images/home page.webp" alt="Lit veranda surrounded by garden plants at night"><figcaption>Preview image</figcaption></figure>
+      <div><span class="kicker">Experiences</span>
+        <h2>At the guesthouse</h2>
+        <p>{{ lodge.amenities }}</p><h3>Dining &amp; drinks</h3><p>Ask reception about meals, dietary requests and opening times for the wine and whisky bar.</p>
+        <h3>Swimming pool</h3><p>Check with reception for pool hours and guest access during your stay.</p>
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="container collection">
+    <span class="kicker">Location &amp; contact</span>
+    <h2>Find us in Petauke</h2>
+    <p>{{ lodge.address }}</p>{% if not lodge.verified %}<p>Address and phone pending management verification.</p>{% endif %}
+    <div class="actions"><a class="btn btn-dark" href="{{ lodge.directions }}">Get directions</a>
+    <a href="tel:{{ lodge.phone }}">{{ lodge.phone }}</a><a href="https://wa.me/{{ lodge.phone|cut:"+"|cut:" " }}">WhatsApp</a>
+    <a href="mailto:{{ lodge.email }}">{{ lodge.email }}</a>
+    <a href="https://web.facebook.com/profile.php?id=100067073779805">Facebook</a></div>
+  </section>
+<script defer src="/js/dialog.js"></script>{% endblock %}

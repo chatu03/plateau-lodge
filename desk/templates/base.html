@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=98799de7-2264-4026-802b-07f3afa24892
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petauke Plateau Guesthouse — Where the Sky Meets the Earth</title>
+<meta name="description" content="Explore rooms and plan your stay at Petauke Plateau Guesthouse in Petauke, Zambia.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/stay.css">
+</head>
+<body>
+
+  <!-- ============================================ NAVBAR ============================================ -->
+  <header class="navbar">
+  <div class="navbar-inner">
+    <a class="nav-brand" href="/"><img src="/images/logo-petauke.webp" alt=""><span>Petauke Plateau<small>Guesthouse</small></span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="menu">
+      <a href="/">Home</a>
+      <a href="/rooms.html">Rooms</a>
+      <a href="/#experiences">Experiences</a>
+      <a href="/#contact">Contact</a>
+      {% if user.is_authenticated %}<a href="/dashboard/">{{ role }} dashboard</a>
+<form method="post" action="/accounts/logout/">{% csrf_token %}<button class="logout">Log out</button></form>
+{% else %}<a href="/auth.html">Login / Sign up</a>{% endif %}
+      <a class="btn btn-primary nav-cta" href="/rooms.html">Book Now</a>
+    </nav>
+  </div>
+</header>
+<link rel="stylesheet" href="/css/portal.css">
+<script defer src="/js/script.js"></script>
+<main>{% for m in messages %}<p role="alert" class="flash">{{ m }}</p>{% endfor %}
+{% block page %}<div class="container portal"><span class="kicker">Petauke Plateau · {{ role }}</span>
+{% block content %}{% endblock %}</div>{% endblock %}</main></body></html>

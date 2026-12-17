@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Reports</h1>
+<form class="row"><label>From<input type="date" name="start" value="{{ start|date:'Y-m-d' }}"></label><label>Through<input type="date" name="end" value="{{ end|date:'Y-m-d' }}"></label><button>Apply</button><button name="csv">Download CSV</button></form>
+<div class="stats">{% for k,v in totals.items %}<div>{{ k }}<b>{{ v }}</b></div>{% endfor %}</div>
+<p>Occupancy uses actual stay nights divided by currently active rooms × days. Net receipts use payment dates after refunds. Expected revenue and current balances use scheduled arrival dates for confirmed, occupied and completed stays.</p>
+<section class="panel"><h2>Audit log</h2><form class="row"><input name="q" aria-label="Search events" placeholder="Staff, action or reference" value="{{ q }}"><button>Search</button></form>
+{% for e in events %}<p>{{ e.at }} · {{ e.actor }} · {{ e.action }} {% if e.booking %}<a href="/stay/{{ e.booking.ref }}/">{{ e.booking.room }}</a>{% endif %}</p>{% empty %}No matching events.{% endfor %}</section>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Reception staff</h1><section class="panel"><form class="row" method="post">{% csrf_token %}<label>Email address<input name="email" type="email" required></label><button>Invite receptionist</button></form>
+<p>Reset invalidates the current password and issues a setup link. Preview mail is stored locally.</p>
+{% for person in people %}<form method="post" class="row">{% csrf_token %}{{ person }}<input type="hidden" name="person" value="{{ person.pk }}">
+{% if person.is_active %}<button name="op" value="Disable">Disable</button>{% else %}Disabled{% endif %}
+<button name="op" value="Reset">Reset & activate</button></form>{% endfor %}</section>{% endblock %}
