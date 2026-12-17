@@ -2,9 +2,9 @@
 html{scroll-padding-top:96px}
 :focus-visible{outline:3px solid #bd7411!important;outline-offset:4px;box-shadow:0 0 0 4px white}
 .navbar-inner{padding:12px 4%;max-width:1440px}
-.nav-brand{font: bold 21px/1 Georgia,serif;gap:8px}
+.nav-brand{line-height:1;gap:8px}
 .nav-brand img{width:56px;height:56px;object-fit:contain;margin:0}
-.nav-brand small,.kicker{display:block;text-transform:uppercase;letter-spacing:.2em;font:600 12px/1.6 Arial,sans-serif;letter-spacing:.2em}
+.nav-brand small,.kicker{display:block;text-transform:uppercase;font-weight:600;font-size:12px;line-height:1.6;letter-spacing:.2em}
 .nav-brand small{font-size:10px;margin-top:5px}
 .nav-links a{padding:12px;font-size:14px}
 .nav-links .nav-cta,.btn-primary{background:var(--warm-gold);color:#103329}
@@ -12,9 +12,10 @@ html{scroll-padding-top:96px}
 .scenic{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(490px,65vh,750px);padding:60px 0 105px;background:#14362d;color:white}
 .scenic img,.scenic:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .scenic:after{content:"";background:linear-gradient(90deg,#082720ed,rgba(9,34,28,.58) 51%,#102f2614);z-index:-1}
-.scenic h1,.collection h1,.collection h2,.split h2,.rooms-page-header h1{font:normal clamp(36px,4vw,60px)/1.07 Georgia,serif;margin:14px 0}
-.scenic h1{font-size:clamp(42px,6.5vw,98px);color:white}
+.scenic h1,.collection h1,.collection h2,.split h2,.rooms-page-header h1{font-size:clamp(36px,4vw,60px);margin:14px 0}
+.scenic h1{font-size:clamp(2.4rem,6vw,4.2rem);color:white}
 .scenic p{font-size:19px;color:white}
+.scenic em{font-style:normal}
 .scenic em,.scenic .kicker,#experiences .kicker{color:#ffda98}
 .scenic small,figcaption{position:absolute;right:12px;bottom:65px;background:#132c26d9;color:white;padding:3px 9px;font-size:12px}
 .stay{display:grid;grid-template-columns:1fr 1fr .6fr auto;gap:20px;align-items:center}
@@ -73,7 +74,7 @@ figcaption{bottom:10px}
 .availability{margin-block:24px}
 #dates{margin:auto;width:min(460px,94vw);padding:clamp(20px,4vw,32px);border:none;border-radius:18px;background:var(--cream);color:var(--dark-earth)}
 #dates::backdrop{background:rgba(5,30,24,.68)}
-#dates h2{font:32px Georgia,serif;margin:0 32px 20px 0}
+#dates h2{font-size:32px;margin:0 32px 20px 0}
 #dates .stay{grid-template-columns:1fr;margin:0;padding:0;background:transparent;box-shadow:none}
 .dismiss{position:absolute;right:10px;top:10px;font-size:30px;width:44px;height:44px}
 body:has(dialog[open]){overflow:hidden}
