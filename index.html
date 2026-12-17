@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=98799de7-2264-4026-802b-07f3afa24892
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petauke Plateau — Where the Sky Meets the Earth</title>
+<meta name="description" content="Petauke Plateau: rustic-luxury chalets, suites and villas set on a wild African escarpment.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================ NAVBAR ============================================ -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class='nav-brand' href='/'>
+  <img src="images/logo-petauke.png" alt="Petauke Plateau Logo" class="nav-logo">
+  Petauke Plateau
+</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav-links">
+        <a class='active' href='/'>Home</a>
+        <a href='/rooms'>Rooms</a>
+        <form class="nav-search" role="search" action="rooms.html" method="get">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" name="q" placeholder="Search name, size, guests…" aria-label="Search rooms by name, size or guest capacity">
+        </form>
+        <a class='btn btn-primary nav-cta' href='/booking'>Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================ HERO ============================================ -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="images/home 2.png" alt="Sunrise over the Petauke Plateau escarpment">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow"><i class="fa-solid fa-leaf"></i> Rustic Luxury &middot; African Wilderness</span>
+      <h1>Petauke Plateau</h1>
+      <p class="tagline">Where the sky meets the earth</p>
+      <div class="hero-actions">
+        <a class='btn btn-primary' href='/rooms'>Check Availability</a>
+        <a href="#about" class="btn btn-outline">Discover the Lodge</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plateau silhouette — signature motif, echoing the flat-topped
+       escarpment the lodge sits on -->
+  <div class="plateau-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+      <path d="M0 90 L0 60 L180 60 L260 20 L420 20 L480 60 L760 60 L830 10 L960 10 L1010 60 L1200 60 L1200 90 Z" fill="#FAF6F0"/>
+    </svg>
+  </div>
+
+  <!-- ============================================ ABOUT / INTRO ============================================ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-media img-box">
+          <img src="images/home page.png" alt="Guests relaxing on a chalet deck overlooking the plateau">
+          <div class="img-fallback-icon" aria-hidden="true"><i class="fa-solid fa-tree"></i></div>
+        </div>
+        <div class="intro-text">
+          <span class="eyebrow">The Experience</span>
+          <h2>A quiet edge of wilderness, built to slow you down</h2>
+          <p>Plateau Guest House is a high-end exclusive residence that offers 5 star accommodation. We have an exquisite relaxing environment which includes a swimming pool and Wine & Whiskey bar, as well as scrumptious meals.</p>
+          <p>Mornings begin with mist over the valley and end with fires under a wide, unlit sky — a place for travelers who want scenery, stillness, and very little else.</p>
+          <a class='btn btn-dark' href='/rooms'>View Our Rooms</a>
+        </div>
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-item">
+          <i class="fa-solid fa-binoculars"></i>
+          <h4>Untouched Views</h4>
+          <p>Every room frames the escarpment, with nothing built between you and the horizon.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fa-solid fa-fire"></i>
+          <h4>Rustic Craft</h4>
+          <p>Hand-built with local timber and stone, furnished for comfort rather than show.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fa-solid fa-spa"></i>
+          <h4>Total Stillness</h4>
+          <p>No crowds, no schedules — just the plateau, at whatever pace you choose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ FOOTER ============================================ -->
+ 
+  <script src="js/script.js"></script>
+</body>
+</html>

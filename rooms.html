@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=98799de7-2264-4026-802b-07f3afa24892
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rooms — Petauke Plateau</title>
+<meta name="description" content="Browse chalets, suites, cottages and villas at Petauke Plateau.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================ NAVBAR ============================================ -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class='nav-brand' href='/'> <img src="images/logo-petauke.png" alt="Petauke Plateau Logo" class="nav-logo">
+  Petauke Plateau</i>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav-links">
+        <a href='/'>Home</a>
+        <a class='active' href='/rooms'>Rooms</a>
+        <form class="nav-search" role="search" id="roomSearchForm">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" name="q" id="roomSearchInput" placeholder="Search name, size, guests…" aria-label="Search rooms by name, size or guest capacity">
+        </form>
+        <a class='btn btn-primary nav-cta' href='/booking'>Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================ PAGE HEADER ============================================ -->
+  <section class="rooms-page-header">
+    <div class="container">
+      <span class="eyebrow">Chalets &middot; Suites &middot; Cottages &middot; Villas</span>
+      <h1>Find Your Room</h1>
+      <p>Four ways to stay on the plateau, each built to put the landscape first.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ ROOM GRID ============================================ -->
+  <main class="section">
+    <div class="container">
+      <div class="room-grid" id="roomGrid"><!-- Cards injected by js/rooms.js --></div>
+    </div>
+  </main>
+
+  <script src="js/rooms-data.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/rooms.js"></script>
+</body>
+</html>

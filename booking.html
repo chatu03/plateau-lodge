@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=98799de7-2264-4026-802b-07f3afa24892
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Your Stay — Petauke Plateau</title>
+<meta name="description" content="Reserve your room at Petauke Plateau.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================ NAVBAR ============================================ -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class='nav-brand' href='/'><img src="images/logo-petauke.png" alt="Petauke Plateau Logo" class="nav-logo">
+  Petauke Plateau
+       </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav-links">
+        <a href='/'>Home</a>
+        <a href='/rooms'>Rooms</a>
+        <form class="nav-search" role="search" action="rooms.html" method="get">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" name="q" placeholder="Search name, size, guests…" aria-label="Search rooms by name, size or guest capacity">
+        </form>
+        <a class='btn btn-primary nav-cta active' href='/booking'>Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================ PAGE HEADER ============================================ -->
+  <section class="rooms-page-header">
+    <div class="container">
+      <span class="eyebrow">Reserve Your Stay</span>
+      <h1>Book Your Room</h1>
+      <p>Fill in your details below — we'll confirm everything on the next page.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ BOOKING FORM ============================================ -->
+  <main class="section">
+    <div class="container">
+      <div class="booking-layout">
+
+        <!-- Form -->
+        <form class="booking-card" id="bookingForm" novalidate>
+          <div class="form-group">
+            <label for="roomSelect">Room <span class="required">*</span></label>
+            <select id="roomSelect" class="field" required></select>
+            <span class="error-msg" id="roomSelectError"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkIn">Check-in date <span class="required">*</span></label>
+              <input type="date" id="checkIn" class="field" required>
+              <span class="error-msg" id="checkInError"></span>
+            </div>
+            <div class="form-group">
+              <label for="checkOut">Check-out date <span class="required">*</span></label>
+              <input type="date" id="checkOut" class="field" required>
+              <span class="error-msg" id="checkOutError"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guests">Number of guests <span class="required">*</span></label>
+            <input type="number" id="guests" class="field" min="1" max="10" value="2" required>
+            <span class="error-msg" id="guestsError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="fullName">Full name <span class="required">*</span></label>
+            <input type="text" id="fullName" class="field" placeholder="e.g. Amara Chibale" required>
+            <span class="error-msg" id="fullNameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address <span class="required">*</span></label>
+            <input type="email" id="email" class="field" placeholder="you@example.com" required>
+            <span class="error-msg" id="emailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="requests">Special requests</label>
+            <textarea id="requests" class="field" placeholder="Dietary needs, celebrations, arrival time, etc. (optional)"></textarea>
+            <p class="form-note">Optional — let us know anything that would make your stay smoother.</p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+        </form>
+
+        <!-- Live summary sidebar -->
+        <aside class="summary-card">
+          <h3>Your Stay</h3>
+          <div class="summary-room">
+            <div class="img-box" style="width:84px;height:84px;border-radius:10px;">
+              <img id="summaryRoomImg" src="" alt="">
+              <div class="img-fallback-icon" aria-hidden="true"><i class="fa-solid fa-mountain-sun"></i></div>
+            </div>
+            <div>
+              <div class="summary-room-name" id="summaryRoomName">—</div>
+              <div class="summary-room-price" id="summaryRoomPrice">—</div>
+            </div>
+          </div>
+
+          <div class="summary-line"><span>Dates</span><strong id="summaryDates">—</strong></div>
+          <div class="summary-line"><span>Nights</span><strong id="summaryNights">—</strong></div>
+          <div class="summary-line"><span>Guests</span><strong id="summaryGuests">—</strong></div>
+
+          <div class="summary-total">
+            <span>Estimated total</span>
+            <span id="summaryTotal">ZMK0</span>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Validation toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="js/rooms-data.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

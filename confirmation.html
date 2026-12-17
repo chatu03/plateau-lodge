@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=98799de7-2264-4026-802b-07f3afa24892
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Confirmed — Petauke Plateau</title>
+<meta name="description" content="Your Petauke Plateau booking confirmation.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================================ NAVBAR ============================================ -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a class='nav-brand' href='/'><img src="images/logo-petauke.png" alt="Petauke Plateau Logo" class="nav-logo">
+  Petauke Plateau</i>
+    </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <nav class="nav-links">
+        <a href='/'>Home</a>
+        <a href='/rooms'>Rooms</a>
+        <form class="nav-search" role="search" action="rooms.html" method="get">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" name="q" placeholder="Search name, size, guests…" aria-label="Search rooms by name, size or guest capacity">
+        </form>
+        <a class='btn btn-primary nav-cta' href='/booking'>Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================ CONFIRMATION ============================================ -->
+  <main class="confirmation-wrap" id="confirmationContent">
+    <div class="confirmation-icon"><i class="fa-solid fa-check"></i></div>
+    <h1>Thank you, your stay is booked</h1>
+    <p>A confirmation has been saved for your visit to Petauke Plateau. We look forward to hosting you on the escarpment.</p>
+
+    <div class="confirmation-card">
+      <h3>Booking Summary</h3>
+      <div class="confirmation-row"><span class="label">Room</span><span class="value" id="confRoomName">—</span></div>
+      <div class="confirmation-row"><span class="label">Check-in</span><span class="value" id="confCheckIn">—</span></div>
+      <div class="confirmation-row"><span class="label">Check-out</span><span class="value" id="confCheckOut">—</span></div>
+      <div class="confirmation-row"><span class="label">Length of stay</span><span class="value" id="confNights">—</span></div>
+      <div class="confirmation-row"><span class="label">Guests</span><span class="value" id="confGuests">—</span></div>
+      <div class="confirmation-row"><span class="label">Booked by</span><span class="value" id="confGuestName">—</span></div>
+      <div class="confirmation-row"><span class="label">Email</span><span class="value" id="confEmail">—</span></div>
+      <div class="confirmation-row" id="confRequestsRow"><span class="label">Special requests</span><span class="value" id="confRequests">—</span></div>
+      <div class="confirmation-row"><span class="label">Estimated total</span><span class="value" id="confTotal">—</span></div>
+    </div>
+
+    <a class='btn btn-primary' href='/'>Return to Home</a>
+  </main>
+
+  <!-- Shown only if no booking exists in localStorage (e.g. direct visit) -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <i class="fa-solid fa-circle-info"></i>
+    <h2>No booking found</h2>
+    <p>It looks like you haven't made a booking yet.</p>
+    <br>
+    <a class='btn btn-primary' href='/rooms'>Browse Rooms</a>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/confirmation.js"></script>
+</body>
+</html>
