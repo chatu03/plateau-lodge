@@ -80,14 +80,6 @@ document.addEventListener('DOMContentLoaded', function() {
   if (searchInput) searchInput.value = initialQuery;
   renderRooms(initialQuery);
 
-  if (searchInput) {
-    document.querySelector('.stay').addEventListener('input', () => {
-      grid.replaceChildren();
-      document.querySelector('#staySummary').textContent = 'Select Check Availability to update results.';
-      searchInput.disabled = true;
-    });
-  }
-
   // Live-filter as the user types, no page reload needed
   if (searchInput) {
     searchInput.addEventListener('input', () => renderRooms(searchInput.value));

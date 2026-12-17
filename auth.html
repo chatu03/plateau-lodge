@@ -33,29 +33,19 @@
     </nav>
   </div>
 </header>
-<main class="container collection">
-  <span class="kicker">Petauke Plateau Guesthouse</span>
-  <h1>Account access</h1>
-  <p>Account access is pending Phase 5 integration. You can still <a href="rooms.html">browse rooms</a> without signing in.</p>
-  <div class="accounts">
-    <section><h2>Guest login</h2><p>For returning guests.</p>
-      <fieldset disabled><legend>Coming soon</legend>
-      <label>Individual email<input type="email" autocomplete="username"></label>
-      <label>Password<input type="password" autocomplete="current-password"></label>
-      <button class="btn btn-dark">Sign in</button></fieldset>
-    </section>
-    <section><h2>Guest sign-up</h2><p>Create a guest account only.</p>
-      <fieldset disabled><legend>Coming soon</legend>
-      <label>Individual email<input type="email" autocomplete="username"></label>
-      <label>Password<input type="password" autocomplete="new-password"></label>
-      <button class="btn btn-dark">Sign up</button></fieldset>
-    </section>
-    <section><h2>Staff login</h2><p>Reception and admin by invitation only.</p>
-      <fieldset disabled><legend>Coming soon</legend>
-      <label>Individual email<input type="email" autocomplete="username"></label>
-      <label>Password<input type="password" autocomplete="current-password"></label>
-      <button class="btn btn-dark">Staff sign in</button></fieldset>
-    </section>
-  </div>
-</main><script src="js/stay.js"></script>
-<script src="js/script.js"></script></body></html>
+<main class="container collection account">
+  <form id="accountForm" method="post">
+    <span class="kicker">Petauke Plateau Guesthouse</span>
+    <h1 aria-live="polite">Log in</h1>
+    <p>Account access is coming soon. You can still <a href="rooms.html">browse rooms</a>.</p>
+    <fieldset disabled>
+      <label>Email address<input type="email" autocomplete="username" required></label>
+      <label>Password<input type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-dark">Log in</button>
+    </fieldset>
+    <p><span id="prompt">New here?</span> <button type="button" id="switchMode">Sign up</button></p>
+  </form>
+</main>
+<script src="js/script.js"></script>
+<script src="js/auth.js"></script>
+</body></html>

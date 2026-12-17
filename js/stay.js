@@ -51,3 +51,9 @@ if (stayForm) {
   }
 }
 showContact();
+
+const dates = document.querySelector('#dates');
+if (dates) {
+  document.querySelector('.availability').addEventListener('click', () => dates.showModal());
+  dates.querySelector('.dismiss').addEventListener('click', () => dates.close());
+}
