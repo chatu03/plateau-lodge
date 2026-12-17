@@ -5,7 +5,7 @@
 <aside class="panel"><h2>Stay summary</h2><p>ZMW {{ item.rate }} / night · Up to {{ item.capacity }} guests</p>
 <input type="hidden" name="rate" value="{{ item.rate }}">
 <strong id="total" aria-live="polite"></strong><p>{{ lodge.policy }}</p><p>{{ lodge.cancellation }}</p>
-<button>{% if staff %}Record walk-in{% else %}Request booking{% endif %}</button><a href="/rooms.html">Other rooms</a></aside></form>
+{% if not staff %}<p>Reception has {{ hold_minutes }} minutes to confirm your request before the hold expires.</p>{% endif %}<button>{% if staff %}Record walk-in{% else %}Request booking{% endif %}</button><a href="/rooms.html">Other rooms</a></aside></form>
 <script>
 const start=document.querySelector('#id_start'),end=document.querySelector('#id_end');
 function update(){

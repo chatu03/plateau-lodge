@@ -96,6 +96,30 @@ class Booking(models.Model):
     guests = models.PositiveIntegerField(validators=[MinValueValidator(1)])
     rate = models.DecimalField(max_digits=10, decimal_places=2)
     status = models.CharField(default="Pending", max_length=25)
+    agreed_total = models.DecimalField(max_digits=16, decimal_places=2)
+    expires = models.DateTimeField(null=True, db_index=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(end__gt=models.F("start"), guests__gt=0, rate__gt=0),
+                name="valid_stay",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(
+                    status__in=LIVE + ["Completed", "Cancelled", "Expired", "Declined"]
+                ),
+                name="known_status",
+            ),
+            models.CheckConstraint(
+                condition=~models.Q(status="Pending") | models.Q(expires__isnull=False),
+                name="pending_has_deadline",
+            ),
+        ]
+        indexes = [
+            models.Index(fields=["room", "status", "start", "end"], name="room_dates")
+        ]
+
     requested = models.BooleanField(default=False)
     arrived = models.DateTimeField(null=True)
     departed = models.DateTimeField(null=True)
@@ -106,7 +130,7 @@ class Booking(models.Model):
 
     @property
     def total(self):
-        return self.rate * self.nights if self.status in LIVE + ["Completed"] else 0
+        return self.agreed_total if self.status in LIVE + ["Completed"] else 0
 
     @property
     def paid(self):
@@ -117,11 +141,21 @@ class Booking(models.Model):
         return self.total - self.paid
 
     @property
+    def payment_status(self):
+        if self.balance < 0:
+            return "Credit"
+        if not self.total:
+            return "No balance"
+        if not self.balance:
+            return "Paid"
+        return "Partial" if self.paid else "Unpaid"
+
+    @property
     def cancellable(self):
         return (
             self.status in LIVE[:2]
             and timezone.localdate() <= self.start
-            and Lodge.objects.first().allow_requests
+            and Lodge.objects.filter(allow_requests=True).exists()
         )
 
 
@@ -135,7 +169,7 @@ class Payment(models.Model):
 
 
 class Event(models.Model):
-    actor = models.ForeignKey(User, on_delete=models.PROTECT)
+    actor = models.ForeignKey(User, null=True, on_delete=models.PROTECT)
     booking = models.ForeignKey(Booking, null=True, on_delete=models.PROTECT)
     at = models.DateTimeField(auto_now_add=True)
     action = models.CharField(max_length=300)

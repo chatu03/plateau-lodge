@@ -14,4 +14,4 @@
 <div><section class="panel" id="calendar"><h2>Stay calendar</h2><form class="row"><input type="date" aria-label="Calendar date" name="day" value="{{ day|date:'Y-m-d' }}"><button>View</button></form>
 {% include 'list.html' with bookings=calendar %}</section>
 <section id="clean" class="panel"><h2>Room readiness</h2>
-{% for room in rooms %}<div class="row">{{ room }}{% if room.ready %}<span class="badge">Ready</span>{% else %}<form method="post" action="/ready/{{ room.pk }}/">{% csrf_token %}<button>Mark ready</button></form>{% endif %}</div>{% endfor %}</section></div></div>{% endblock %}
+{% for room in rooms %}<div class="row">{{ room }} · ZMW {{ room.rate }}{% if room.ready %}<span class="badge">Ready</span>{% else %}<form method="post" action="/ready/{{ room.pk }}/">{% csrf_token %}<button>Mark ready</button></form>{% endif %}</div>{% endfor %}</section></div></div>{% endblock %}

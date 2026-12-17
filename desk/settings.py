@@ -5,9 +5,9 @@ BASE = Path(__file__).resolve().parent.parent
 PRIVATE = BASE / ".private"
 PRIVATE.mkdir(mode=0o700, exist_ok=True)
 key = PRIVATE / "key"
-if not key.exists():
+if not os.getenv("LODGE_SECRET_KEY") and not key.exists():
     key.write_text(secrets.token_urlsafe(64))
-SECRET_KEY = key.read_text()
+SECRET_KEY = os.getenv("LODGE_SECRET_KEY") or key.read_text()
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"] + os.getenv(
     "LODGE_HOST", ""
 ).split(",")
@@ -23,6 +23,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "desk.service.Service",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 ROOT_URLCONF = "desk.urls"
@@ -70,3 +71,7 @@ EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
 EMAIL_FILE_PATH = PRIVATE / "mail"
 SESSION_COOKIE_AGE = 28800
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = bool(os.getenv("LODGE_HOST"))
+
+HOLD_MINUTES = max(1, int(os.getenv("HOLD_MINUTES", "30")))
+LOGIN_LIMIT = int(os.getenv("LOGIN_LIMIT", "15"))
+DATABASES["default"]["TEST"] = {"NAME": PRIVATE / "test.sqlite3"}

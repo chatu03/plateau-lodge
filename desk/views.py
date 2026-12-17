@@ -1,3 +1,7 @@
+from django.conf import settings
+from django.http import JsonResponse
+from .service import fail, expire
+from . import serialization as api
 import csv
 from uuid import uuid4
 from datetime import date, timedelta
@@ -26,7 +30,11 @@ def role(user):
 
 def context(r):
     return dict(
-        lodge=Lodge.objects.first(), role=role(r.user), today=timezone.localdate()
+        revision=getattr(r, "initial_revision", ""),
+        hold_minutes=settings.HOLD_MINUTES,
+        lodge=Lodge.objects.first(),
+        role=role(r.user),
+        today=timezone.localdate(),
     )
 
 
@@ -144,7 +152,7 @@ def search(r):
                 rooms = rooms.filter(
                     Q(name__icontains=d["q"]) | Q(amenities__icontains=d["q"])
                 )
-            if not rooms:
+            if not rooms and not r.api:
                 messages.info(
                     r, "No exact match. Try other dates or consider these alternatives."
                 )
@@ -155,6 +163,10 @@ def search(r):
                     )
         else:
             rooms = Room.objects.none()
+    if r.api:
+        if form.errors:
+            return fail("Invalid search.", 400, form.errors)
+        return JsonResponse({"rooms": [api.room_data(item) for item in rooms]})
     return render(r, "rooms.html", dict(form=form, rooms=rooms))
 
 
@@ -184,25 +196,56 @@ def event(r, action, b=None, public=False):
 @login_required
 @transaction.atomic
 def reserve(r, pk):
+    expire()
     item = get_object_or_404(Room, pk=pk, active=True)
     staff = role(r.user) != "Guest"
     initial = {**r.GET.dict(), "key": uuid4(), "email": "" if staff else r.user.email}
     form = Reserve(r.POST or None, initial=initial)
+    conflict = False
     if r.method == "POST" and form.is_valid():
         d = form.cleaned_data
         prior = Booking.objects.filter(key=d["key"]).first()
         if prior:
             if prior.owner_id != r.user.id and not staff:
                 raise PermissionDenied
-            return redirect("detail", prior.ref)
+            if (
+                prior.room_id,
+                prior.start,
+                prior.end,
+                prior.guests,
+                prior.name,
+                prior.email,
+                prior.notes,
+            ) != (
+                pk,
+                d["start"],
+                d["end"],
+                d["guests"],
+                d["name"],
+                d["email"],
+                d["notes"],
+            ):
+                if r.api:
+                    return fail("Request key already used.", 409)
+                messages.error(
+                    r, "This form was already submitted. Start a new booking."
+                )
+                return redirect("/rooms.html")
+            return (
+                JsonResponse(api.booking_data(prior))
+                if r.api
+                else redirect("detail", prior.ref)
+            )
         if d["guests"] > item.capacity:
             form.add_error("guests", "Too many guests for this room.")
         elif not available(d["start"], d["end"]).filter(pk=pk).exists():
+            conflict = True
             form.add_error(
                 None,
                 "Room already reserved for these dates. Please choose another stay.",
             )
         elif r.POST.get("rate") != str(item.rate):
+            conflict = True
             form.add_error(
                 None, "Rate changed. Review the new total before submitting."
             )
@@ -212,10 +255,19 @@ def reserve(r, pk):
             b.owner = None if staff else r.user
             b.room = item
             b.rate = item.rate
+            b.agreed_total = b.rate * b.nights
+            if not staff:
+                b.expires = timezone.now() + timedelta(minutes=settings.HOLD_MINUTES)
             b.status = "Confirmed" if staff else "Pending"
             b.save()
             event(r, b.status, b, True)
-            return redirect("detail", b.ref)
+            return (
+                JsonResponse(api.booking_data(b), status=201)
+                if r.api
+                else redirect("detail", b.ref)
+            )
+    if r.api:
+        return fail("Booking rejected.", 409 if conflict else 400, form.errors)
     return render(r, "reserve.html", locals())
 
 
@@ -264,6 +316,7 @@ class Money(forms.ModelForm):
 @login_required
 @transaction.atomic
 def detail(r, ref):
+    expire()
     b = get_object_or_404(own(r), ref=ref)
     staff = role(r.user) != "Guest"
     history = b.event_set.all()
@@ -289,20 +342,67 @@ def detail(r, ref):
             b.requested = True
             b.save()
             event(r, "Cancellation requested", b, True)
-            return redirect("detail", ref)
+            return (
+                JsonResponse(api.booking_data(b)) if r.api else redirect("detail", ref)
+            )
         if not staff:
             if action == "Request cancellation":
+                if r.api:
+                    return fail("Cancellation unavailable.", 409)
                 messages.error(
                     r, "This reservation is no longer eligible for a request."
                 )
-                return redirect("detail", ref)
+                return (
+                    JsonResponse(api.booking_data(b))
+                    if r.api
+                    else redirect("detail", ref)
+                )
             raise PermissionDenied
-        if action == "Update contact":
+        if action == "Reschedule":
+            dates = Dates(r.POST)
+            if dates.is_valid() and reason and b.status in LIVE[:2]:
+                d = dates.cleaned_data
+                conflict = (
+                    room.booking_set.exclude(pk=b.pk)
+                    .filter(status__in=LIVE, start__lt=d["end"], end__gt=d["start"])
+                    .exists()
+                )
+                amount = (d["end"] - d["start"]).days * b.rate
+                if not conflict and d["guests"] <= room.capacity and amount >= b.paid:
+                    before = f"{b.start} to {b.end}"
+                    b.start, b.end, b.guests, b.agreed_total = (
+                        d["start"],
+                        d["end"],
+                        d["guests"],
+                        amount,
+                    )
+                    b.save()
+                    event(
+                        r, f"Rescheduled from {before} to {b.start} – {b.end}", b, True
+                    )
+                    event(r, reason, b)
+                    return (
+                        JsonResponse(api.booking_data(b))
+                        if r.api
+                        else redirect("detail", ref)
+                    )
+            if r.api:
+                return fail(
+                    "Check dates, capacity, reason and payments.", 409, dates.errors
+                )
+            messages.error(
+                r, "Cannot reschedule. Check availability, guest count and payments."
+            )
+        elif action == "Update contact":
             contact = Contact(r.POST, instance=b)
             if contact.is_valid():
                 contact.save()
                 event(r, "Contact corrected", b)
-                return redirect("detail", ref)
+                return (
+                    JsonResponse(api.booking_data(b))
+                    if r.api
+                    else redirect("detail", ref)
+                )
         elif action in ["Payment", "Refund"]:
             refund = action == "Refund"
             if refund and not r.user.is_superuser:
@@ -310,7 +410,15 @@ def detail(r, ref):
             money = Money(r.POST)
             if money.is_valid():
                 m = money.save(commit=False)
-                if not 0 < m.amount <= (b.paid if refund else b.balance):
+                if not refund and b.status not in [
+                    "Confirmed",
+                    "In house",
+                    "Completed",
+                ]:
+                    money.add_error(
+                        None, "Confirm the booking before recording payment."
+                    )
+                elif not 0 < m.amount <= (b.paid if refund else b.balance):
                     money.add_error(
                         "amount", "Check amount against the recorded balance."
                     )
@@ -323,10 +431,19 @@ def detail(r, ref):
                     m.staff = r.user
                     m.save()
                     event(r, f"{action} {m.amount} {m.reference} {reason}", b)
-                    return redirect("detail", ref)
+                    return (
+                        JsonResponse(api.booking_data(b))
+                        if r.api
+                        else redirect("detail", ref)
+                    )
         else:
             status = None
-            if action in ["Confirmed", "Declined"] and b.status == "Pending" and reason:
+            if (
+                action in ["Confirmed", "Declined"]
+                and b.status == "Pending"
+                and reason
+                and b.expires > now
+            ):
                 status = action
             elif action == "Cancelled" and b.cancellable and reason:
                 status = action
@@ -353,8 +470,15 @@ def detail(r, ref):
                 event(r, status, b, True)
                 if reason:
                     event(r, reason, b)
-                return redirect("detail", ref)
+                return (
+                    JsonResponse(api.booking_data(b))
+                    if r.api
+                    else redirect("detail", ref)
+                )
             messages.error(r, error)
+    if r.api:
+        errors = contact.errors or money.errors
+        return fail(error, 400 if errors else 409, errors)
     return render(r, "detail.html", locals())
 
 
@@ -396,7 +520,7 @@ def ready(r, pk):
     room.ready = True
     room.save()
     event(r, f"{room} cleaned and ready")
-    return redirect("/dashboard/")
+    return JsonResponse({"ready": True}) if r.api else redirect("/dashboard/")
 
 
 @login_required
@@ -410,6 +534,8 @@ def reports(r):
         if end < start or end.year >= 9999:
             raise ValueError
     except ValueError:
+        if r.api:
+            return fail("Invalid reporting period.")
         messages.error(r, "Invalid reporting period.")
         return redirect("/dashboard/")
     stop = end + timedelta(days=1)
@@ -446,6 +572,8 @@ def reports(r):
         "Expected ZMW": sum(b.total for b in bookings),
         "Outstanding ZMW": sum(max(0, b.balance) for b in bookings),
     }
+    if r.api:
+        return JsonResponse(totals)
     if "csv" in r.GET:
         res = HttpResponse(
             content_type="text/csv",

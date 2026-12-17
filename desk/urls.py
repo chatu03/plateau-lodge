@@ -6,7 +6,18 @@ from django.contrib.staticfiles.views import serve as assets
 from django.views.generic import RedirectView
 from . import views as v
 
+from . import api
+from django.views.decorators.http import require_GET
+
 urlpatterns = [
+    path("api/revision/", api.version),
+    path("api/rooms/", require_GET(v.search)),
+    path("api/bookings/", api.bookings),
+    path("api/bookings/<uuid:ref>/", api.stay),
+    path("api/admin/rooms/", api.configure),
+    path("api/admin/rooms/<int:pk>/", api.configure),
+    path("api/reports/", require_GET(v.reports)),
+    path("api/ready/<int:pk>/", v.ready),
     path("", v.home),
     path("index.html", v.home),
     path("auth.html", v.account),

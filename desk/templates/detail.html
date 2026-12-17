@@ -2,15 +2,16 @@
 <a href="/dashboard/">← Dashboard</a>
 <h1>{{ b.room }}</h1><span class="badge">{{ b.status }}{% if b.requested %} · Cancellation requested{% endif %}</span>
 <div class="columns"><div><section class="panel">
+{% if b.status == "Pending" %}<p>Held until {{ b.expires|date:"j M Y, H:i" }} (Lusaka)</p>{% endif %}
 <h2>Stay details</h2><small>{{ b.ref }}</small>
 <p>{{ b.name }} · {{ b.email }}</p><p>{{ b.start }} – {{ b.end }} · {{ b.guests }} guest(s)</p>
 <p>{{ b.notes }}</p><p>{{ b.nights }} night(s) × ZMW {{ b.rate }}</p>
 <div class="row"><strong>Total ZMW {{ b.total }}</strong><strong>Balance ZMW {{ b.balance }}</strong></div>
-<h3>Payments · ZMW {{ b.paid }}</h3>
+<h3>Payments · {{ b.payment_status }} · ZMW {{ b.paid }}</h3>
 {% for m in b.payment_set.all %}<p>{{ m.date }} · {{ m.method }} · {{ m.amount }} · {{ m.reference }}</p>{% empty %}<p>No payments recorded.</p>{% endfor %}
 {% if b.payment_set.exists %}<button onclick="window.print()">Print receipt</button>{% endif %}
 </section>
-<section class="panel private"><h2>History</h2>{% for e in history %}<p>{{ e.at }} · {{ e.action }} {% if staff %}· {{ e.actor }}{% endif %}</p>{% endfor %}</section></div>
+<section class="panel private"><h2>History</h2>{% for e in history %}<p>{{ e.at }} · {{ e.action }} {% if staff %}· {{ e.actor|default:"System" }}{% endif %}</p>{% endfor %}</section></div>
 <div class="private"><section class="panel"><h2>Reservation</h2><p>{{ lodge.cancellation }}</p>
 <form method="post">{% csrf_token %}
 {% if staff %}
@@ -24,5 +25,6 @@
 <form method="post">{% csrf_token %}{{ money.as_div }}
 {% if b.balance > 0 %}<button name="action" value="Payment">Record payment</button>{% endif %}
 {% if user.is_superuser and b.status == 'Cancelled' %}<label>Refund reason<input name="reason" required></label><button name="action" value="Refund">Record refund</button>{% endif %}</form></section>
+{% if b.status == "Confirmed" or b.status == "Pending" %}<details class="panel"><summary>Reschedule</summary><form method="post">{% csrf_token %}<label>Arrival<input type="date" name="start" required value="{{ b.start|date:"Y-m-d" }}"></label><label>Departure<input type="date" name="end" required value="{{ b.end|date:"Y-m-d" }}"></label><label>Guests<input type="number" min="1" required name="guests" value="{{ b.guests }}"></label><label>Reason<input required name="reason" maxlength="180"></label><button name="action" value="Reschedule">Save dates</button></form></details>{% endif %}
 <details class="panel"><summary>Correct guest details</summary><form method="post">{% csrf_token %}{{ contact.as_div }}<button name="action" value="Update contact">Update contact</button></form></details>{% endif %}</div></div>
 {% endblock %}

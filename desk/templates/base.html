@@ -37,6 +37,7 @@
 </header>
 <link rel="stylesheet" href="/css/portal.css">
 <script defer src="/js/script.js"></script>
+{% if revision %}<script defer src="/js/sync.js" data-version="{{ revision }}"></script><div id="syncNotice" class="flash" role="status" hidden></div>{% endif %}
 <main>{% for m in messages %}<p role="alert" class="flash">{{ m }}</p>{% endfor %}
 {% block page %}<div class="container portal"><span class="kicker">Petauke Plateau · {{ role }}</span>
 {% block content %}{% endblock %}</div>{% endblock %}</main></body></html>
