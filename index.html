@@ -6,101 +6,76 @@
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=98799de7-2264-4026-802b-07f3afa24892
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Petauke Plateau — Where the Sky Meets the Earth</title>
-<meta name="description" content="Petauke Plateau: rustic-luxury chalets, suites and villas set on a wild African escarpment.">
+<title>Petauke Plateau Guesthouse — Where the Sky Meets the Earth</title>
+<meta name="description" content="Explore rooms and plan your stay at Petauke Plateau Guesthouse in Petauke, Zambia.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/stay.css">
 </head>
 <body>
 
   <!-- ============================================ NAVBAR ============================================ -->
   <header class="navbar">
-    <div class="navbar-inner">
-      <a class='nav-brand' href='/'>
-  <img src="images/logo-petauke.png" alt="Petauke Plateau Logo" class="nav-logo">
-  Petauke Plateau
-</a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-      <nav class="nav-links">
-        <a class='active' href='/'>Home</a>
-        <a href='/rooms'>Rooms</a>
-        <form class="nav-search" role="search" action="rooms.html" method="get">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="search" name="q" placeholder="Search name, size, guests…" aria-label="Search rooms by name, size or guest capacity">
-        </form>
-        <a class='btn btn-primary nav-cta' href='/booking'>Book Now</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ============================================ HERO ============================================ -->
-  <section class="hero">
-    <div class="hero-media">
-      <img src="images/home 2.png" alt="Sunrise over the Petauke Plateau escarpment">
-    </div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <span class="hero-eyebrow"><i class="fa-solid fa-leaf"></i> Rustic Luxury &middot; African Wilderness</span>
-      <h1>Petauke Plateau</h1>
-      <p class="tagline">Where the sky meets the earth</p>
-      <div class="hero-actions">
-        <a class='btn btn-primary' href='/rooms'>Check Availability</a>
-        <a href="#about" class="btn btn-outline">Discover the Lodge</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Plateau silhouette — signature motif, echoing the flat-topped
-       escarpment the lodge sits on -->
-  <div class="plateau-divider" aria-hidden="true">
-    <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
-      <path d="M0 90 L0 60 L180 60 L260 20 L420 20 L480 60 L760 60 L830 10 L960 10 L1010 60 L1200 60 L1200 90 Z" fill="#FAF6F0"/>
-    </svg>
+  <div class="navbar-inner">
+    <a class="nav-brand" href="/"><img src="images/logo-petauke.webp" alt=""><span>Petauke Plateau<small>Guesthouse</small></span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="menu">
+      <a href="/">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="/#experiences">Experiences</a>
+      <a href="/#contact">Contact</a>
+      <a href="auth.html">Login / Sign up</a>
+      <a class="btn btn-primary nav-cta" href="booking.html">Book Now</a>
+    </nav>
   </div>
-
-  <!-- ============================================ ABOUT / INTRO ============================================ -->
-  <section class="section" id="about">
+</header>
+<main>
+  <section class="scenic">
+    <img src="images/home 2.webp" alt="Lit guesthouse entrance and courtyard at night" fetchpriority="high">
     <div class="container">
-      <div class="intro-grid">
-        <div class="intro-media img-box">
-          <img src="images/home page.png" alt="Guests relaxing on a chalet deck overlooking the plateau">
-          <div class="img-fallback-icon" aria-hidden="true"><i class="fa-solid fa-tree"></i></div>
-        </div>
-        <div class="intro-text">
-          <span class="eyebrow">The Experience</span>
-          <h2>A quiet edge of wilderness, built to slow you down</h2>
-          <p>Plateau Guest House is a high-end exclusive residence that offers 5 star accommodation. We have an exquisite relaxing environment which includes a swimming pool and Wine & Whiskey bar, as well as scrumptious meals.</p>
-          <p>Mornings begin with mist over the valley and end with fires under a wide, unlit sky — a place for travelers who want scenery, stillness, and very little else.</p>
-          <a class='btn btn-dark' href='/rooms'>View Our Rooms</a>
-        </div>
-      </div>
-
-      <div class="feature-row">
-        <div class="feature-item">
-          <i class="fa-solid fa-binoculars"></i>
-          <h4>Untouched Views</h4>
-          <p>Every room frames the escarpment, with nothing built between you and the horizon.</p>
-        </div>
-        <div class="feature-item">
-          <i class="fa-solid fa-fire"></i>
-          <h4>Rustic Craft</h4>
-          <p>Hand-built with local timber and stone, furnished for comfort rather than show.</p>
-        </div>
-        <div class="feature-item">
-          <i class="fa-solid fa-spa"></i>
-          <h4>Total Stillness</h4>
-          <p>No crowds, no schedules — just the plateau, at whatever pace you choose.</p>
-        </div>
+      <span class="kicker">Petauke · Eastern Province · Zambia</span>
+      <h1>Petauke Plateau<br><em>Guesthouse</em></h1>
+      <p>Where the sky meets the earth</p>
+    </div>
+    <small>Preview image</small>
+  </section>
+  <div class="container"><form action="rooms.html" class="stay">
+  <label>Check-in<input name="checkIn" type="date" required></label>
+  <label>Check-out<input name="checkOut" type="date" required></label>
+  <label>Guests<input name="guests" type="number" min="1" max="10" required value="2"></label>
+  <button class="btn btn-dark">Check Availability</button>
+</form>
+    <section class="collection">
+      <span class="kicker">Accommodation</span>
+      <h2>Featured rooms</h2><p class="notice">Sample rooms, rates and illustrations. Contact reception to confirm amenities and availability for your dates.</p>
+      <div class="room-grid" id="roomGrid"></div>
+    </section>
+  </div>
+  <section id="experiences">
+    <div class="container split" id="about">
+      <figure><img loading="lazy" src="images/home page.webp" alt="Lit veranda surrounded by garden plants at night"><figcaption>Preview image</figcaption></figure>
+      <div><span class="kicker">Experiences</span>
+        <h2>At the guesthouse</h2>
+        <h3>Dining &amp; drinks</h3><p>Ask reception about meals, dietary requests and opening times for the wine and whisky bar.</p>
+        <h3>Swimming pool</h3><p>Check with reception for pool hours and guest access during your stay.</p>
       </div>
     </div>
   </section>
-
-  <!-- ============================================ FOOTER ============================================ -->
- 
-  <script src="js/script.js"></script>
-</body>
-</html>
+  <section id="contact" class="container collection">
+    <span class="kicker">Location &amp; contact</span>
+    <h2>Find us in Petauke</h2>
+    <p data-address></p><p>Address and phone pending management verification.</p>
+    <div class="actions"><a class="btn btn-dark" data-map>Get directions</a>
+    <a data-phone></a><a data-chat>WhatsApp</a>
+    <a href="mailto:petaukeplateau@gmail.com">petaukeplateau@gmail.com</a></div>
+  </section>
+</main>
+<script src="js/rooms-data.js"></script>
+<script src="js/stay.js"></script>
+<script src="js/script.js"></script>
+<script src="js/rooms.js"></script>
+</body></html>

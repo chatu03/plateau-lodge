@@ -63,12 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --- Prevent picking a check-out date before check-in --- */
-  const todayStr = new Date().toISOString().split('T')[0];
-  checkIn.min = todayStr;
-  checkOut.min = todayStr;
   
   checkIn.addEventListener('change', () => {
-    checkOut.min = checkIn.value || todayStr;
     if (checkOut.value && checkOut.value <= checkIn.value) {
       checkOut.value = '';
     }
@@ -162,8 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
       setError(roomSelect, 'Please select a room.');
       valid = false;
     }
-    if (!checkIn.value) {
-      setError(checkIn, 'Check-in date is required.');
+    if (!checkIn.value || checkIn.value < today) {
+      setError(checkIn, 'Choose today or a future date.');
       valid = false;
     }
     if (!checkOut.value) {
@@ -220,7 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     localStorage.setItem('petaukePlateauBooking', JSON.stringify(booking));
-    console.log('Booking saved:', booking);
 
     /* ============================================================
        SEND EMAIL VIA FORMSPREE
@@ -228,6 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
        ============================================================ */
     const FORMSPREE_ID = 'xaqronle'; // ✅ Fixed: just the ID, not the full URL
 
+    const submit = form.querySelector('[type=submit]');
+    submit.disabled = true;
     fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
       method: 'POST',
       headers: {
@@ -248,18 +245,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }),
     })
     .then(response => {
-      if (response.ok) {
-        console.log('📧 Email sent successfully!');
-      } else {
-        console.warn('⚠️ Email failed to send');
-      }
+      if (!response.ok) throw new Error('Request failed');
+      window.location.href = 'confirmation.html';
     })
-    .catch(error => {
-      console.warn('⚠️ Email error:', error);
+    .catch(() => {
+      submit.disabled = false;
+      let error = form.querySelector('[role=alert]');
+      if (!error) {
+        error = document.createElement('p');
+        error.role = 'alert';
+        submit.after(error);
+      }
+      error.textContent = 'Delivery could not be verified. Please contact reception or try again.';
     });
-
-    /* ===== REDIRECT TO CONFIRMATION ===== */
-    window.location.href = 'confirmation.html';
   });
 
   /* Clear individual field errors as the guest corrects them */

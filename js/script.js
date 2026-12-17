@@ -9,6 +9,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.nav-toggle');
   const links = document.querySelector('.nav-links');
   if (toggle && links) {
+    function closeMenu() {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+    links.addEventListener("click", closeMenu);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && links.classList.contains("open")) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
     toggle.addEventListener('click', () => {
       links.classList.toggle('open');
       const expanded = links.classList.contains('open');
@@ -34,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     })
     .then(html => {
       document.body.insertAdjacentHTML('beforeend', html);
+      showContact();
       // Update year in the dynamically loaded footer
       document.querySelectorAll('.js-year').forEach(el => {
         el.textContent = new Date().getFullYear();
@@ -45,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.insertAdjacentHTML('beforeend', `
         <footer class="footer">
           <div class="container">
-            <p class="footer-copy">&copy; ${new Date().getFullYear()} Petauke Plateau. All rights reserved.</p>
+            <p class="footer-copy">&copy; ${new Date().getFullYear()} Petauke Plateau Guesthouse. All rights reserved.</p>
           </div>
         </footer>
       `);
